@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 8 13 25;
+  --bg2: 17 24 39;
+  --a: 56 189 248;
+  --b: 99 102 241;
+  --tx: 248 250 252;
+  --mu: 148 163 184;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: 245 248 252;
+  --bg2: 255 255 255;
+  --a: 3 105 161;
+  --b: 79 70 229;
+  --tx: 11 18 32;
+  --mu: 71 85 105;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { @apply bg-bg font-sans text-tx antialiased; line-height: 1.65; }
+:focus-visible { outline: 2px solid rgb(var(--a)); outline-offset: 3px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line px-4 py-2.5 text-sm font-bold transition-colors hover:border-a; }
+  .btn-p { @apply border-a bg-a text-bg; }
+  .card { @apply rounded-2xl border border-line bg-bg2/60 p-5 backdrop-blur; }
+  .tag { @apply inline-block rounded-full border border-line px-3 py-0.5 text-xs; }
+  .field { @apply mb-1 w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-sm text-tx; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
