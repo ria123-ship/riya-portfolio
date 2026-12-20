@@ -98,6 +98,8 @@ export type Project = {
   impact?: string; // only add verified business impact
   github?: string;
   demo?: string;
+  linkedin?: string;
+  embed?: string;
   media?: string; // path under /public, for example /images/projects/ocr.png
   roadmap?: { label: string; state: "planned" | "in-progress" | "done" }[];
 };
